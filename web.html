@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aventura Épica 💖</title>
+<style>
+  body {
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background-color: #FFF9C4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    flex-direction: column;
+    transition: background-color 0.5s;
+  }
+  h1 {
+    color: #F57F17;
+    text-align: center;
+  }
+  .btn {
+    padding: 12px 25px;
+    margin: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.3s;
+  }
+  .btn:hover {
+    transform: scale(1.1);
+  }
+  #gameArea {
+    text-align: center;
+  }
+  .hidden {
+    display: none;
+  }
+  #hearts {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+  .heart {
+    position: absolute;
+    font-size: 24px;
+    animation: float 3s linear infinite;
+  }
+  @keyframes float {
+    0% {transform: translateY(0);}
+    100% {transform: translateY(-600px);}
+  }
+</style>
+</head>
+<body>
+<div id="gameArea">
+  <h1>Un villano ha atrapado a tus amigos 💀</h1>
+  <p>¿A quién prefieres salvar primero?</p>
+  <button class="btn" id="salva" style="background-color:#C8E6C9; color:#1B5E20;">1. Salva 💖</button>
+  <button class="btn" id="saul" style="background-color:#FFCCBC; color:#BF360C;">2. Saul 🧔</button>
+  <button class="btn" id="pedro" style="background-color:#D1C4E9; color:#4A148C;">3. Pedro 👦</button>
+</div>
+
+<canvas id="hearts" width="1000" height="800"></canvas>
+
+<script>
+const gameArea = document.getElementById('gameArea');
+const heartsCanvas = document.getElementById('hearts');
+const ctx = heartsCanvas.getContext('2d');
+let hearts = [];
+
+// Función para crear corazones
+function crearCorazon() {
+  return {
+    x: Math.random() * heartsCanvas.width,
+    y: heartsCanvas.height + 20,
+    size: 20 + Math.random() * 20,
+    speed: 1 + Math.random() * 3,
+    color: "red"
+  };
+}
+
+// Animar corazones
+function animarCorazones() {
+  ctx.clearRect(0,0,heartsCanvas.width, heartsCanvas.height);
+  hearts.forEach(h => {
+    ctx.fillStyle = h.color;
+    ctx.font = `${h.size}px Arial`;
+    ctx.fillText('❤️', h.x, h.y);
+    h.y -= h.speed;
+  });
+  requestAnimationFrame(animarCorazones);
+}
+
+// Acción cuando elige Salva
+document.getElementById('salva').onclick = function() {
+  gameArea.innerHTML = `
+    <h1>🌟 Has salvado a Salva 💖</h1>
+    <p>Tu valentía te llevó al castillo y rescata a tus amigos 🎉</p>
+    <button class="btn" id="pregunta" style="background-color:#FFCDD2; color:#880E4F;">Continuar</button>
+  `;
+  document.getElementById('pregunta').onclick = function() {
+    gameArea.innerHTML = `<h1>💖 ¿Quieres ser mi novia? 💖</h1>
+                          <button class="btn" id="si" style="background-color:#C8E6C9; color:#1B5E20;">Sí 💖</button>
+                          <button class="btn" id="no" style="background-color:#FFCCBC; color:#BF360C;">No 😢</button>`;
+    // Mostrar corazones de fondo
+    heartsCanvas.style.display = "block";
+    for(let i=0; i<30; i++) hearts.push(crearCorazon());
+    animarCorazones();
+
+    document.getElementById('si').onclick = function() {
+      gameArea.innerHTML = `<h1>🎉 ¡Me haces muy feliz! 💖</h1>`;
+      hearts = [];
+      for(let i=0; i<50; i++) hearts.push(crearCorazon());
+      animarCorazones();
+    }
+    document.getElementById('no').onclick = function() {
+      gameArea.innerHTML = `<h1>😢 Está bien… seguiré intentando ganarme tu corazón 💌</h1>`;
+      hearts = [];
+    }
+  }
+};
+
+// Acción cuando elige Saul
+document.getElementById('saul').onclick = function() {
+  gameArea.innerHTML = `<h1>💀 Oh no… elegiste salvar a Saul</h1>
+                        <p>El camino estaba lleno de trampas y no logras salvarlo 😢</p>`;
+  document.body.style.backgroundColor = "#FFEBEE";
+};
+
+// Acción cuando elige Pedro
+document.getElementById('pedro').onclick = function() {
+  gameArea.innerHTML = `<h1>💀 Oh no… elegiste salvar a Pedro</h1>
+                        <p>El camino estaba lleno de trampas y no logras salvarlo 😢</p>`;
+  document.body.style.backgroundColor = "#FFEBEE";
+};
+</script>
+</body>
+</html>
